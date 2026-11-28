@@ -1,44 +1,40 @@
-name: Build & Deploy
+name: Build
 
 on:
   push:
-    branches: [main]
+    branches: [main, master, principal]
   workflow_dispatch:
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - run: npm install
-      - run: npm run build
-      - uses: actions/upload-artifact@v4
+          node-version: 22
+
+      - name: Localizar el proyecto
+        id: p
+        run: |
+          f=$(find . -name package.json -not -path '*/node_modules/*' | head -n1)
+          if [ -z "$f" ]; then
+            echo "No se encontró package.json. Sube los archivos descomprimidos (no el .zip)."
+            exit 1
+          fi
+          echo "dir=$(dirname "$f")" >> "$GITHUB_OUTPUT"
+
+      - name: Instalar dependencias
+        working-directory: ${{ steps.p.outputs.dir }}
+        run: npm install
+
+      - name: Compilar
+        working-directory: ${{ steps.p.outputs.dir }}
+        run: npm run build
+
+      - name: Guardar build
+        uses: actions/upload-artifact@v4
         with:
           name: voxelcraft-dist
-          path: dist
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          path: ${{ steps.p.outputs.dir }}/dist
