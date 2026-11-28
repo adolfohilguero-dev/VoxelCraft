@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoxelCraft</title>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="cross"></div>
+  <div id="dbg"></div>
+  <div id="tip"></div>
+  <div id="hotbar"></div>
+</div>
+
+<div id="loading" class="screen dirt hidden">
+  <h2>Generando mundo…</h2>
+  <div class="bar"><i id="bari"></i></div>
+</div>
+
+<div id="menu" class="screen dirt">
+  <h1 class="logo">VOXELCRAFT</h1>
+  <p id="splash"></p>
+  <button id="bPlay">Jugar</button>
+  <button id="bNew">Mundo nuevo</button>
+  <button id="bSet">Ajustes</button>
+  <small>WASD mover · Espacio saltar · Shift correr · F volar · E inventario<br>Clic izq. romper · Clic der. colocar · 1-9 / rueda: ranura · F3 debug</small>
+</div>
+
+<div id="pause" class="screen shade hidden">
+  <h2>Pausa</h2>
+  <button id="bResume">Reanudar</button>
+  <button id="bSet2">Ajustes</button>
+  <button id="bExit">Guardar y salir</button>
+</div>
+
+<div id="settings" class="screen dirt hidden">
+  <h2>Ajustes</h2>
+  <div id="sbody"></div>
+  <button id="bBack">Hecho</button>
+</div>
+
+<div id="inv" class="screen shade hidden">
+  <div class="panel"><h3>Bloques <small>(clic = poner en la ranura elegida)</small></h3><div id="grid"></div></div>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
